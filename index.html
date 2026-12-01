@@ -3,146 +3,280 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title data-i18n="pageTitle">Комронбек Аюбов — инженер-программист</title>
-  <meta name="description" content="Комронбек Аюбов — инженер-программист. Разработка на Go, администрирование Linux-серверов, защищённые сети и VPN, создание сайтов." />
-  <meta property="og:title" content="Комронбек Аюбов — инженер-программист" />
-  <meta property="og:description" content="Разработка на Go, администрирование Linux-серверов, защищённые сети и VPN, создание сайтов." />
+  <title data-i18n="pageTitle">Комронбек Аюбов — сайты, серверы и защищённые сети</title>
+  <meta name="description" content="Комронбек Аюбов — инженер-программист. Разработка сайтов, настройка и сопровождение Linux-серверов, VPN и объединение офисов в защищённую сеть. Худжанд, работаю удалённо." />
+  <meta property="og:title" content="Комронбек Аюбов — сайты, серверы и защищённые сети" />
+  <meta property="og:description" content="Разработка сайтов, администрирование Linux-серверов, VPN и защищённые сети для бизнеса." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://d3sktop.site/" />
-  <meta name="theme-color" content="#0b1220" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta name="theme-color" content="#f1f3f2" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)" />
+
+  <!-- Применяем сохранённую тему до отрисовки, чтобы не было вспышки -->
+  <script>
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap&subset=cyrillic" rel="stylesheet">
-  <link rel="stylesheet" type="text/css" href="style.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='30' fill='%230b1220'/><text x='45%' y='40%' dominant-baseline='central' text-anchor='middle' fill='%2338bdf8' font-family='sans-serif' font-weight='800' font-size='45'>>_</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='26' fill='%232b44c8'/><text x='50%' y='54%' dominant-baseline='central' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='42'>KA</text></svg>">
 </head>
 
 <body>
-  <div class="wrap">
-    <header>
+  <a class="skip-link" href="#services" data-i18n="skipLink">К содержимому</a>
+
+  <!-- ===================== Шапка ===================== -->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
       <a class="brand" href="#top" aria-label="На главную">
-        <div class="avatar">KA</div>
-        <div>
-          <h1 data-i18n="nameTitle">Комронбек Аюбов</h1>
-          <p data-i18n="role">Инженер-программист · Go · Linux · Web</p>
-        </div>
+        <span class="avatar" aria-hidden="true">KA</span>
+        <span class="brand-text">
+          <span class="brand-name" data-i18n="nameTitle">Комронбек Аюбов</span>
+          <span class="brand-role" data-i18n="role">Инженер-программист</span>
+        </span>
       </a>
 
       <nav class="nav" id="navMenu" aria-label="Навигация">
-        <a href="#about" data-i18n="navAbout">Обо мне</a>
         <a href="#services" data-i18n="navServices">Услуги</a>
-        <a href="#skills" data-i18n="navSkills">Навыки</a>
-        <a href="#work" data-i18n="navWork">Опыт</a>
+        <a href="#process" data-i18n="navProcess">Как я работаю</a>
+        <a href="#about" data-i18n="navAbout">Обо мне</a>
         <a href="#contact" data-i18n="navContact">Контакты</a>
 
-        <div class="lang-switcher">
-          <button id="theme-toggle" class="theme-btn" aria-label="Переключить тему">
-            <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <div class="controls">
+          <button id="theme-toggle" class="icon-btn" type="button" aria-label="Сменить тему">
+            <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="5"></circle>
-              <line x1="12" y1="1" x2="12" y2="3"></line>
-              <line x1="12" y1="21" x2="12" y2="23"></line>
-              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-              <line x1="1" y1="12" x2="3" y2="12"></line>
-              <line x1="21" y1="12" x2="23" y2="12"></line>
-              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
             </svg>
-            <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
             </svg>
             <span class="theme-label" data-i18n="themeLabel">Сменить тему</span>
           </button>
-        </div>
 
-        <div class="lang-switcher">
-          <button class="lang-btn" data-lang="ru">RU</button>
-          <button class="lang-btn" data-lang="en">EN</button>
+          <div class="lang-switcher" role="group" aria-label="Язык">
+            <button class="lang-btn" type="button" data-lang="ru">RU</button>
+            <button class="lang-btn" type="button" data-lang="en">EN</button>
+          </div>
         </div>
       </nav>
 
-      <button class="hamburger" id="hamburger" aria-label="Открыть меню">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-    </header>
+      <a class="btn primary btn-sm header-cta" target="_blank" rel="noopener noreferrer" href="https://t.me/d3sk_top">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.56 8.16l-2.02 9.51c-.15.68-.55.84-1.12.52l-3.1-2.28-1.5 1.44c-.17.17-.31.31-.63.31l.22-3.16 5.76-5.2c.25-.22-.05-.34-.39-.12l-7.12 4.48-3.07-.96c-.67-.21-.68-.67.14-.99l12.01-4.63c.56-.2 1.05.13.82.93z"/></svg>
+        <span data-i18n="headerCta">Написать</span>
+      </a>
 
-    <div class="hero" id="top">
-      <div class="card hero-card">
-        <div class="status-badge">
-          <span class="status-dot"></span>
+      <button class="hamburger" id="hamburger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ===================== Первый экран ===================== -->
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="status">
+          <span class="status-dot" aria-hidden="true"></span>
           <span data-i18n="statusText">Принимаю новые проекты</span>
-        </div>
-        <h2 data-i18n="heroTitle">Разработка <span class="grad">сервисов</span>, сайтов и <span class="grad">Linux</span>-инфраструктуры</h2>
-        <p class="lead" data-i18n="heroLead">
-          Разрабатываю серверную часть на Go, администрирую Linux-серверы, настраиваю защищённые сети и создаю сайты. Веду проект от постановки задачи до стабильной работы.
         </p>
+        <h1 data-i18n="heroTitle">Сайты, серверы и&nbsp;защищённые сети для&nbsp;вашего бизнеса</h1>
+        <p class="lead" data-i18n="heroLead">Делаю сайты, настраиваю Linux-серверы и VPN, объединяю офисы в одну защищённую сеть. Веду проект от постановки задачи до стабильной работы.</p>
 
         <div class="cta">
           <a class="btn primary" target="_blank" rel="noopener noreferrer" href="https://t.me/d3sk_top">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.56 8.16l-2.02 9.51c-.15.68-.55.84-1.12.52l-3.1-2.28-1.5 1.44c-.17.17-.31.31-.63.31l.22-3.16 5.76-5.2c.25-.22-.05-.34-.39-.12l-7.12 4.48-3.07-.96c-.67-.21-.68-.67.14-.99l12.01-4.63c.56-.2 1.05.13.82.93z"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.56 8.16l-2.02 9.51c-.15.68-.55.84-1.12.52l-3.1-2.28-1.5 1.44c-.17.17-.31.31-.63.31l.22-3.16 5.76-5.2c.25-.22-.05-.34-.39-.12l-7.12 4.48-3.07-.96c-.67-.21-.68-.67.14-.99l12.01-4.63c.56-.2 1.05.13.82.93z"/></svg>
             <span data-i18n="tgBtn">Написать в Telegram</span>
           </a>
-          <a class="btn" href="#services">
-            <span data-i18n="servicesBtn">Посмотреть услуги</span>
-          </a>
+          <a class="btn" href="#services"><span data-i18n="servicesBtn">Посмотреть услуги</span></a>
         </div>
       </div>
 
-      <div class="meta">
-        <a class="pill" href="tel:+992989115520">
-          <div class="ico">
-            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          </div>
-          <div>
-            <b data-i18n="phoneLabel">Телефон</b>
-            <span>+992 98 911 55 20</span>
-          </div>
-        </a>
-        <a class="pill" href="mailto:admin@d3sktop.site">
-          <div class="ico">
-            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          </div>
-          <div>
-            <b data-i18n="emailLabel">Электронная почта</b>
-            <span>admin@d3sktop.site</span>
-          </div>
-        </a>
-        <div class="pill">
-          <div class="ico">
-            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          </div>
-          <div>
-            <b data-i18n="locLabel">Местоположение</b>
-            <span data-i18n="locValue">Худжанд · работаю удалённо</span>
-          </div>
-        </div>
-      </div>
-    </div>
+      <!-- Схема сети — главный визуальный элемент -->
+      <figure class="netmap" aria-labelledby="netmapCaption">
+        <svg viewBox="0 0 560 440" role="img" aria-hidden="true" focusable="false">
+          <defs>
+            <path id="p-office" d="M170 72 H180 Q195 72 195 87 V205 Q195 220 210 220 H220" />
+            <path id="p-branch" d="M170 362 H180 Q195 362 195 347 V235 Q195 220 210 220 H220" />
+            <path id="p-server" d="M340 220 H350 Q365 220 365 205 V87 Q365 72 380 72 H390" />
+            <path id="p-site"   d="M340 220 H350 Q365 220 365 235 V347 Q365 362 380 362 H390" />
+          </defs>
 
-    <!-- Направления -->
-    <div class="features-section">
-      <div class="feature-row">
-        <div class="feature-text">
-          <div class="eyebrow" data-i18n="feat1Eyebrow">Направление 01</div>
-          <div class="feature-title" data-i18n="feat1Title">Системное администрирование</div>
-          <div class="feature-desc" data-i18n="feat1Desc">
-            Linux — моя основная рабочая среда. Настраиваю серверы с нуля: базовая защита, веб-серверы, корпоративная почта, медиасистемы. Повторяющиеся операции автоматизирую, чтобы система работала предсказуемо и не требовала ручного вмешательства.
+          <!-- Линии -->
+          <use href="#p-office" class="link tunnel" />
+          <use href="#p-branch" class="link tunnel" />
+          <use href="#p-server" class="link plain" />
+          <use href="#p-site"   class="link plain" />
+
+          <!-- Замки на туннелях -->
+          <g class="lock" transform="translate(195 146)">
+            <circle r="13" />
+            <g transform="translate(-7 -7.5) scale(0.6)"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></g>
+          </g>
+          <g class="lock" transform="translate(195 294)">
+            <circle r="13" />
+            <g transform="translate(-7 -7.5) scale(0.6)"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></g>
+          </g>
+
+          <!-- Пакеты данных -->
+          <g class="packets">
+            <circle r="4.5" class="pk pk-tunnel" visibility="hidden"><set attributeName="visibility" to="visible" begin="1.2s" fill="freeze"/><animateMotion dur="2.6s" begin="1.2s" repeatCount="indefinite"><mpath href="#p-office"/></animateMotion></circle>
+            <circle r="4.5" class="pk pk-tunnel" visibility="hidden"><set attributeName="visibility" to="visible" begin="2.5s" fill="freeze"/><animateMotion dur="2.6s" begin="2.5s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#p-office"/></animateMotion></circle>
+            <circle r="4.5" class="pk pk-tunnel" visibility="hidden"><set attributeName="visibility" to="visible" begin="1.8s" fill="freeze"/><animateMotion dur="3s" begin="1.8s" repeatCount="indefinite"><mpath href="#p-branch"/></animateMotion></circle>
+            <circle r="4.5" class="pk pk-plain" visibility="hidden"><set attributeName="visibility" to="visible" begin="2.1s" fill="freeze"/><animateMotion dur="2.4s" begin="2.1s" repeatCount="indefinite"><mpath href="#p-server"/></animateMotion></circle>
+            <circle r="4.5" class="pk pk-plain" visibility="hidden"><set attributeName="visibility" to="visible" begin="1.5s" fill="freeze"/><animateMotion dur="2.8s" begin="1.5s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#p-site"/></animateMotion></circle>
+          </g>
+
+          <!-- Узлы -->
+          <g class="node n1">
+            <rect x="20" y="40" width="150" height="64" rx="12" class="box" />
+            <rect x="34" y="54" width="36" height="36" rx="9" class="ico-bg" />
+            <g class="ico" transform="translate(43 63) scale(0.75)"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></g>
+            <text x="82" y="69" class="label" data-i18n="mapOffice">Офис</text>
+            <text x="82" y="87" class="sub">10.8.0.2</text>
+          </g>
+
+          <g class="node n2">
+            <rect x="20" y="330" width="150" height="64" rx="12" class="box" />
+            <rect x="34" y="344" width="36" height="36" rx="9" class="ico-bg" />
+            <g class="ico" transform="translate(43 353) scale(0.75)"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></g>
+            <text x="82" y="359" class="label" data-i18n="mapBranch">Филиал</text>
+            <text x="82" y="377" class="sub">10.8.0.3</text>
+          </g>
+
+          <g class="node node-gw n3">
+            <rect x="220" y="166" width="120" height="108" rx="16" class="box" />
+            <circle cx="280" cy="203" r="20" class="ico-bg" />
+            <g class="ico" transform="translate(271 194) scale(0.75)"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></g>
+            <text x="280" y="244" class="label" text-anchor="middle" data-i18n="mapGateway">VPN-шлюз</text>
+            <text x="280" y="262" class="sub" text-anchor="middle">wg0 :51820</text>
+          </g>
+
+          <g class="node n4">
+            <rect x="390" y="40" width="150" height="64" rx="12" class="box" />
+            <rect x="404" y="54" width="36" height="36" rx="9" class="ico-bg" />
+            <g class="ico" transform="translate(413 63) scale(0.75)"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></g>
+            <text x="452" y="69" class="label" data-i18n="mapServer">Сервер</text>
+            <text x="452" y="87" class="sub">Ubuntu 24.04</text>
+            <circle cx="526" cy="54" r="4" class="online" />
+          </g>
+
+          <g class="node n5">
+            <rect x="390" y="330" width="150" height="64" rx="12" class="box" />
+            <rect x="404" y="344" width="36" height="36" rx="9" class="ico-bg" />
+            <g class="ico" transform="translate(413 353) scale(0.75)"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></g>
+            <text x="452" y="359" class="label" data-i18n="mapSite">Сайт</text>
+            <text x="452" y="377" class="sub">nginx + TLS</text>
+            <circle cx="526" cy="344" r="4" class="online" />
+          </g>
+        </svg>
+
+        <figcaption id="netmapCaption">
+          <span class="legend"><i class="lg-tunnel" aria-hidden="true"></i><span data-i18n="mapLegendTunnel">зашифрованный туннель</span></span>
+          <span data-i18n="mapCaption">Типичная задача: офисы, сервер и сайт работают в одной защищённой сети.</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- Контакты одной строкой -->
+    <ul class="contact-strip">
+      <li>
+        <span class="cs-label" data-i18n="tgLabel">Telegram</span>
+        <a class="cs-value" target="_blank" rel="noopener noreferrer" href="https://t.me/d3sk_top">@d3sk_top</a>
+      </li>
+      <li>
+        <span class="cs-label" data-i18n="phoneLabel">Телефон</span>
+        <a class="cs-value" href="tel:+992989115520">+992 98 911 55 20</a>
+      </li>
+      <li>
+        <span class="cs-label" data-i18n="emailLabel">Почта</span>
+        <a class="cs-value" href="mailto:admin@d3sktop.site">admin@d3sktop.site</a>
+      </li>
+      <li>
+        <span class="cs-label" data-i18n="locLabel">Где я</span>
+        <span class="cs-value" data-i18n="locValue">Худжанд, работаю удалённо</span>
+      </li>
+    </ul>
+
+    <!-- ===================== Услуги ===================== -->
+    <section id="services" class="section">
+      <div class="section-head" data-reveal>
+        <h2 data-i18n="servicesTitle">Чем могу помочь</h2>
+        <p class="section-intro" data-i18n="servicesIntro">Три направления — можно заказать что-то одно или всё вместе, под ключ.</p>
+      </div>
+
+      <!-- Сайты -->
+      <article class="service">
+        <div class="service-text" data-reveal>
+          <div class="service-icon" aria-hidden="true">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <h3 data-i18n="srvWebTitle">Разработка сайтов</h3>
+          <p data-i18n="srvWebDesc">Сайты-визитки, лендинги и веб-интерфейсы. Сайт одинаково удобно открывается с телефона и компьютера, быстро загружается и написан аккуратным кодом, который легко развивать.</p>
+          <ul class="checklist">
+            <li data-i18n="srvWeb1">Сайт-визитка или лендинг</li>
+            <li data-i18n="srvWeb2">Адаптивная вёрстка под телефоны</li>
+            <li data-i18n="srvWeb3">Быстрая загрузка</li>
+            <li data-i18n="srvWeb4">Помощь с размещением на хостинге</li>
+          </ul>
+          <a class="text-link" target="_blank" rel="noopener noreferrer" href="https://t.me/d3sk_top" data-i18n="discussBtn">Обсудить задачу в Telegram</a>
+        </div>
+        <div class="service-visual" data-reveal>
+          <div class="window browser tilt" data-browser aria-hidden="true">
+            <div class="window-bar">
+              <span class="load-bar"></span>
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+              <span class="url"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>your-business.tj</span>
+            </div>
+            <div class="browser-body">
+              <div class="mock-site">
+                <div class="m-nav b" style="--d:0"><i class="m-logo"></i><i></i><i></i><i></i><b></b></div>
+                <div class="m-hero">
+                  <div><i class="m-h b" style="--d:1"></i><i class="m-h short b" style="--d:2"></i><i class="m-p b" style="--d:3"></i><i class="m-p b" style="--d:3"></i><b class="m-btn b" style="--d:4"></b></div>
+                  <div class="m-img b" style="--d:2"></div>
+                </div>
+                <div class="m-cards"><i class="b" style="--d:5"></i><i class="b" style="--d:6"></i><i class="b" style="--d:7"></i></div>
+              </div>
+              <div class="mock-phone">
+                <div class="m-notch"></div>
+                <i class="m-img b" style="--d:3"></i><i class="m-h b" style="--d:4"></i><i class="m-p b" style="--d:5"></i><i class="m-p short b" style="--d:5"></i><b class="m-btn b" style="--d:6"></b>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="feature-visual">
-          <div class="term-card">
-            <div class="term-header">
-              <span class="dot red"></span>
-              <span class="dot yel"></span>
-              <span class="dot grn"></span>
+      </article>
+
+      <!-- Серверы -->
+      <article class="service">
+        <div class="service-text" data-reveal>
+          <div class="service-icon" aria-hidden="true">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+          </div>
+          <h3 data-i18n="srvLinuxTitle">Администрирование Linux-серверов</h3>
+          <p data-i18n="feat1Desc">Настраиваю серверы с нуля: базовая защита, веб-серверы, корпоративная почта, медиасистемы. Повторяющиеся операции автоматизирую, чтобы система работала предсказуемо и не требовала ручного вмешательства.</p>
+          <ul class="checklist">
+            <li data-i18n="srvLinux1">Настройка VPS/VDS</li>
+            <li data-i18n="srvLinux2">Nginx, Apache, Docker</li>
+            <li data-i18n="srvLinux3">Защита сервера и корпоративная почта</li>
+            <li data-i18n="srvLinux4">Резервное копирование и мониторинг</li>
+          </ul>
+          <a class="text-link" target="_blank" rel="noopener noreferrer" href="https://t.me/d3sk_top" data-i18n="discussBtn">Обсудить задачу в Telegram</a>
+        </div>
+        <div class="service-visual" data-reveal>
+          <div class="window term tilt" data-term="server" aria-hidden="true">
+            <div class="window-bar">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
               <span class="term-title">d3sktop@workstation</span>
             </div>
-            <div class="term-body">
-<pre>
-<span class="c-green">d3sktop@workstation</span>:<span class="c-blue">~</span>$ fastfetch
+<div class="term-body"><pre><span class="c-green">d3sktop@workstation</span>:<span class="c-blue">~</span>$ fastfetch
 <span class="c-blue">OS</span>         Ubuntu 24.04 LTS x86_64
 <span class="c-blue">Host</span>       Lenovo ThinkPad
 <span class="c-blue">Kernel</span>     6.8.0-generic
@@ -150,32 +284,34 @@
 <span class="c-blue">Role</span>       Software &amp; Network Engineer
 <span class="c-blue">Languages</span>  Go, JavaScript, Bash, C++
 <span class="c-blue">Network</span>    WireGuard, AmneziaWG, OpenVPN
-<span class="c-blue">Services</span>   Nginx, Apache, Dovecot, Docker, systemd
-</pre>
-            </div>
+<span class="c-blue">Services</span>   Nginx, Apache, Dovecot, Docker, systemd</pre></div>
           </div>
         </div>
-      </div>
+      </article>
 
-      <div class="feature-row">
-        <div class="feature-text">
-          <div class="eyebrow" data-i18n="feat2Eyebrow">Направление 02</div>
-          <div class="feature-title" data-i18n="feat2Title">Сетевая инфраструктура и VPN</div>
-          <div class="feature-desc" data-i18n="feat2Desc">
-            Проектирую и настраиваю защищённые сети: шифрованные туннели, объединение нескольких филиалов в единую сеть, раздельная маршрутизация трафика (split tunneling) на базе WireGuard и AmneziaWG. Развёртываю локальные DNS-серверы (Pi-hole) для фильтрации рекламы и вредоносных доменов.
+      <!-- VPN -->
+      <article class="service">
+        <div class="service-text" data-reveal>
+          <div class="service-icon" aria-hidden="true">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
           </div>
+          <h3 data-i18n="srvVpnTitle">Защищённые сети и VPN</h3>
+          <p data-i18n="feat2Desc">Проектирую и настраиваю защищённые сети: шифрованные туннели, объединение нескольких филиалов в единую сеть, раздельная маршрутизация трафика (split tunneling) на базе WireGuard и AmneziaWG. Развёртываю локальные DNS-серверы (Pi-hole) для фильтрации рекламы и вредоносных доменов.</p>
+          <ul class="checklist">
+            <li data-i18n="srvVpn1">VPN под ключ: WireGuard, AmneziaWG, OpenVPN</li>
+            <li data-i18n="srvVpn2">Безопасный удалённый доступ для сотрудников</li>
+            <li data-i18n="srvVpn3">Объединение офисов в единую сеть</li>
+            <li data-i18n="srvVpn4">DNS-фильтрация рекламы и вредоносных сайтов</li>
+          </ul>
+          <a class="text-link" target="_blank" rel="noopener noreferrer" href="https://t.me/d3sk_top" data-i18n="discussBtn">Обсудить задачу в Telegram</a>
         </div>
-        <div class="feature-visual">
-          <div class="term-card">
-            <div class="term-header">
-              <span class="dot red"></span>
-              <span class="dot yel"></span>
-              <span class="dot grn"></span>
+        <div class="service-visual" data-reveal>
+          <div class="window term tilt" data-term="vpn" aria-hidden="true">
+            <div class="window-bar">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
               <span class="term-title">d3sktop@gateway</span>
             </div>
-            <div class="term-body">
-<pre>
-<span class="c-green">d3sktop@gateway</span>:<span class="c-blue">~</span>$ sudo wg show
+<div class="term-body"><pre><span class="c-green">d3sktop@gateway</span>:<span class="c-blue">~</span>$ sudo wg show
 <span class="c-yellow">interface</span>: wg0
   <span class="c-grey">public key</span>: v4kH...9A0=
   <span class="c-grey">private key</span>: (hidden)
@@ -190,440 +326,643 @@
 <span class="c-green">d3sktop@gateway</span>:<span class="c-blue">~</span>$ systemctl status pihole-FTL
 <span class="c-green">●</span> pihole-FTL.service - Pi-hole FTL
      Active: <span class="c-green">active (running)</span> since Sun 2026-08-16
-<span class="c-green">d3sktop@gateway</span>:<span class="c-blue">~</span>$ <span class="cursor"></span>
-</pre>
-            </div>
+<span class="c-green">d3sktop@gateway</span>:<span class="c-blue">~</span>$ <span class="cursor"></span></pre></div>
           </div>
         </div>
-      </div>
-    </div>
-
-    <!-- Обо мне -->
-    <section id="about">
-      <div class="section-head">
-        <div class="eyebrow" data-i18n="aboutEyebrow">Обо мне</div>
-        <h2 class="section-title" data-i18n="aboutTitle">Коротко о себе</h2>
-      </div>
-      <div class="card about-card">
-        <p class="lead" data-i18n="aboutText">
-          Студент 4 курса по специальности «Инженер-программист», совмещаю учёбу с практической работой. Занимаюсь веб-разработкой, сетями и администрированием серверов: автоматизирую рабочие процессы, разворачиваю инфраструктуру как на собственном оборудовании, так и на облачных VPS. Каждый проект довожу от планирования до стабильного релиза.
-        </p>
-      </div>
+      </article>
     </section>
 
-    <!-- Услуги -->
-    <section id="services">
-      <div class="section-head">
-        <div class="eyebrow" data-i18n="servicesEyebrow">Услуги</div>
-        <h2 class="section-title" data-i18n="servicesTitle">Чем могу помочь</h2>
+    <!-- ===================== Процесс ===================== -->
+    <section id="process" class="section">
+      <div class="section-head" data-reveal>
+        <h2 data-i18n="processTitle">Как проходит работа</h2>
+        <p class="section-intro" data-i18n="processIntro">Сроки и стоимость вы узнаёте до начала работы — без сюрпризов в конце.</p>
       </div>
-      <div class="services-grid">
-        <div class="service-card">
-          <div class="service-icon">
-            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-          </div>
-          <h3 data-i18n="srvWebTitle">Разработка сайтов</h3>
-          <p data-i18n="srvWebDesc">Сайты-визитки, лендинги и веб-интерфейсы с адаптивной вёрсткой. Быстрая загрузка, аккуратный код, помощь с размещением на хостинге.</p>
-        </div>
-
-        <div class="service-card">
-          <div class="service-icon">
-            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
-          </div>
-          <h3 data-i18n="srvLinuxTitle">Администрирование Linux-серверов</h3>
-          <p data-i18n="srvLinuxDesc">Настройка VPS/VDS, развёртывание веб-серверов (Nginx, Apache), защита сервера, резервное копирование и мониторинг.</p>
-        </div>
-
-        <div class="service-card">
-          <div class="service-icon">
-            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          </div>
-          <h3 data-i18n="srvVpnTitle">Защищённые сети и VPN</h3>
-          <p data-i18n="srvVpnDesc">Настройка VPN под ключ (WireGuard, AmneziaWG, OpenVPN): безопасный удалённый доступ, шифрование трафика, объединение офисов в единую сеть.</p>
-        </div>
-      </div>
+      <ol class="steps" data-reveal>
+        <li>
+          <span class="step-num" aria-hidden="true">1</span>
+          <h3 data-i18n="step1Title">Вы описываете задачу</h3>
+          <p data-i18n="step1Text">В Telegram или по почте. Если пока непонятно, что именно нужно, — разберёмся вместе.</p>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">2</span>
+          <h3 data-i18n="step2Title">Я предлагаю решение</h3>
+          <p data-i18n="step2Text">Объясняю, что и как будет сделано, называю сроки и стоимость.</p>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">3</span>
+          <h3 data-i18n="step3Title">Делаю и показываю результат</h3>
+          <p data-i18n="step3Text">Держу вас в курсе и показываю работу до сдачи, а не только в конце.</p>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">4</span>
+          <h3 data-i18n="step4Title">Запуск и сопровождение</h3>
+          <p data-i18n="step4Text">Довожу до стабильной работы. При необходимости беру сайт или сервер на сопровождение.</p>
+        </li>
+      </ol>
     </section>
 
-    <!-- Навыки -->
-    <section id="skills" class="device-scene">
-      <div class="section-head">
-        <div class="eyebrow" data-i18n="skillsEyebrow">Навыки</div>
-        <h2 class="section-title" data-i18n="skillsTitle">Технологии и инструменты</h2>
+    <!-- ===================== Обо мне ===================== -->
+    <section id="about" class="section about">
+      <div class="about-main">
+        <h2 data-i18n="aboutTitle">Обо мне</h2>
+        <p class="about-text" data-i18n="aboutText">Студент 4 курса по специальности «Инженер-программист», совмещаю учёбу с практической работой. Занимаюсь веб-разработкой, сетями и администрированием серверов: автоматизирую рабочие процессы, разворачиваю инфраструктуру как на собственном оборудовании, так и на облачных VPS. Каждый проект довожу от планирования до стабильного релиза.</p>
+
+        <h3 class="sub-head" id="skills" data-i18n="skillsTitle">Технологии и инструменты</h3>
+        <dl class="skills" data-reveal>
+          <div><dt data-i18n="skillGoTitle">Go</dt><dd data-i18n="skillGoDesc">Серверные приложения, REST API, консольные утилиты, конкурентная обработка данных.</dd></div>
+          <div><dt data-i18n="skillLinuxTitle">Linux</dt><dd data-i18n="skillLinuxDesc">Ubuntu Server, SSH, systemd, cron, Nginx, Docker, диагностика из командной строки.</dd></div>
+          <div><dt data-i18n="skillVpnTitle">Сети и VPN</dt><dd data-i18n="skillVpnDesc">WireGuard, AmneziaWG, OpenVPN, Pi-hole, маршрутизация, межсетевые экраны.</dd></div>
+          <div><dt data-i18n="skillJsTitle">Веб</dt><dd data-i18n="skillJsDesc">HTML5, CSS3, JavaScript: адаптивная вёрстка, клиентская логика, интеграция с API.</dd></div>
+          <div><dt data-i18n="skillBashTitle">Bash</dt><dd data-i18n="skillBashDesc">Скрипты для резервного копирования, обслуживания серверов и рутинных задач.</dd></div>
+          <div><dt data-i18n="skillCppTitle">C++</dt><dd data-i18n="skillCppDesc">Алгоритмы и структуры данных, учебные проекты.</dd></div>
+        </dl>
       </div>
 
-      <!-- Ноутбук (ПК) -->
-      <div class="laptop-wrap" id="laptopWrap">
-        <div class="laptop-lid" id="laptopLid">
-          <div class="laptop-lid-back">
-            <div class="mb-logo">/>_</div>
-          </div>
-          <div class="laptop-screen">
-            <div class="device-content">
-              <div class="grid laptop-grid skills-container"></div>
-            </div>
-            <div class="laptop-bezel-bottom">DevBook Pro</div>
-          </div>
-        </div>
-        <div class="laptop-base">
-          <div class="laptop-notch"></div>
-        </div>
-      </div>
-
-      <!-- Смартфон (Мобильные) -->
-      <div class="phone-wrap" id="phoneWrap">
-        <div class="phone-speaker"></div>
-        <div class="phone-screen">
-          <div class="grid phone-grid skills-container"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Опыт работы -->
-    <section id="work">
-      <div class="section-head">
-        <div class="eyebrow" data-i18n="workEyebrow">Опыт</div>
-        <h2 class="section-title" data-i18n="workTitle">Опыт работы и проекты</h2>
-      </div>
-      <div class="timeline">
-        <div class="row">
-          <div>
-            <b data-i18n="job2Title">Facility / IT Specialist · «Arkon»</b>
-            <span class="period" data-i18n="job2Period">Осень 2025 — настоящее время</span>
-            <span data-i18n="job2Desc">Поддержка IT-инфраструктуры компании, автоматизация рутинных задач, разработка серверной части внутренних веб-сервисов для отчётности и сбора данных.</span>
-          </div>
-          <div class="tag" data-i18n="job2Tag">IT-инфраструктура</div>
-        </div>
-
-        <div class="row">
-          <div>
-            <b data-i18n="pet2Title">Частные заказы и собственные проекты</b>
+      <div class="about-side" id="work">
+        <h3 class="sub-head" data-i18n="workTitle">Опыт работы</h3>
+        <ol class="timeline" data-reveal>
+          <li>
+            <span class="period" data-i18n="job2Period">Осень 2025 — сейчас</span>
+            <b data-i18n="job2Title">Facility / IT Specialist, «Arkon»</b>
+            <p data-i18n="job2Desc">Поддержка IT-инфраструктуры компании, автоматизация рутинных задач, разработка серверной части внутренних веб-сервисов для отчётности и сбора данных.</p>
+          </li>
+          <li>
             <span class="period" data-i18n="pet2Period">Параллельно с основной работой</span>
-            <span data-i18n="pet2Desc">Разработка сайтов под ключ, сопровождение Linux-серверов, развёртывание сетевых хранилищ (NAS), медиасерверов (Jellyfin), DNS-фильтрации (Pi-hole) и VPN-шлюзов.</span>
-          </div>
-          <div class="tag" data-i18n="pet2Tag">Фриланс</div>
-        </div>
-
-        <div class="row">
-          <div>
-            <b data-i18n="job1Title">Специалист приёмной комиссии · АФЭК</b>
-            <span class="period" data-i18n="job1Period">Весна 2024 — осень 2024</span>
-            <span data-i18n="job1Desc">Ведение документации, консультирование абитуриентов, техническая поддержка рабочих мест.</span>
-          </div>
-          <div class="tag" data-i18n="job1Tag">Документооборот</div>
-        </div>
+            <b data-i18n="pet2Title">Частные заказы и свои проекты</b>
+            <p data-i18n="pet2Desc">Сайты под ключ, сопровождение Linux-серверов, сетевые хранилища (NAS), медиасерверы (Jellyfin), DNS-фильтрация (Pi-hole) и VPN-шлюзы.</p>
+          </li>
+          <li>
+            <span class="period" data-i18n="job1Period">Весна — осень 2024</span>
+            <b data-i18n="job1Title">Специалист приёмной комиссии, АФЭК</b>
+            <p data-i18n="job1Desc">Ведение документации, консультирование абитуриентов, техническая поддержка рабочих мест.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <!-- Контакты -->
-    <section id="contact">
-      <div class="card contact-card">
-        <div>
-          <h2 class="contact-title" data-i18n="contactTitle">Обсудим ваш проект</h2>
-          <p class="lead" data-i18n="contactText">Опишите задачу в Telegram или по почте — предложу решение, сроки и стоимость.</p>
+    <!-- ===================== Контакты ===================== -->
+    <section id="contact" class="section">
+      <div class="contact-panel" data-reveal>
+        <div class="contact-copy">
+          <h2 data-i18n="contactTitle">Обсудим ваш проект</h2>
+          <p data-i18n="contactText">Опишите задачу в Telegram или по почте — предложу решение, сроки и стоимость. Обычно отвечаю в течение дня.</p>
         </div>
-        <div class="cta">
-          <a class="btn primary" target="_blank" rel="noopener noreferrer" href="https://t.me/d3sk_top">
+        <div class="contact-actions">
+          <a class="btn primary btn-lg" target="_blank" rel="noopener noreferrer" href="https://t.me/d3sk_top">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.56 8.16l-2.02 9.51c-.15.68-.55.84-1.12.52l-3.1-2.28-1.5 1.44c-.17.17-.31.31-.63.31l.22-3.16 5.76-5.2c.25-.22-.05-.34-.39-.12l-7.12 4.48-3.07-.96c-.67-.21-.68-.67.14-.99l12.01-4.63c.56-.2 1.05.13.82.93z"/></svg>
             <span data-i18n="tgBtn">Написать в Telegram</span>
           </a>
-          <a class="btn" href="mailto:admin@d3sktop.site">admin@d3sktop.site</a>
+          <a class="btn btn-lg" href="mailto:admin@d3sktop.site">admin@d3sktop.site</a>
+          <a class="contact-phone" href="tel:+992989115520">+992 98 911 55 20</a>
         </div>
       </div>
     </section>
+  </main>
 
-    <footer>
-      © <span id="y"></span> <span data-i18n="footerName">Комронбек Аюбов</span>. <span data-i18n="footerRights">Все права защищены.</span>
-    </footer>
-  </div>
+  <footer class="wrap footer">
+    <span>© <span id="y"></span> <span data-i18n="footerName">Комронбек Аюбов</span></span>
+    <a href="#top" data-i18n="footerTop">Наверх</a>
+  </footer>
 
 <script>
-  // Тексты для обоих языков
   const i18n = {
     ru: {
-      pageTitle: "Комронбек Аюбов — инженер-программист",
+      pageTitle: "Комронбек Аюбов — сайты, серверы и защищённые сети",
+      skipLink: "К содержимому",
       nameTitle: "Комронбек Аюбов",
-      role: "Инженер-программист · Go · Linux · Web",
-      navAbout: "Обо мне",
+      role: "Инженер-программист",
       navServices: "Услуги",
-      navSkills: "Навыки",
-      navWork: "Опыт",
+      navProcess: "Как я работаю",
+      navAbout: "Обо мне",
       navContact: "Контакты",
       themeLabel: "Сменить тему",
+      headerCta: "Написать",
       statusText: "Принимаю новые проекты",
-      heroTitle: 'Разработка <span class="grad">сервисов</span>, сайтов и <span class="grad">Linux</span>-инфраструктуры',
-      heroLead: "Разрабатываю серверную часть на Go, администрирую Linux-серверы, настраиваю защищённые сети и создаю сайты. Веду проект от постановки задачи до стабильной работы.",
+      heroTitle: "Сайты, серверы и&nbsp;защищённые сети для&nbsp;вашего бизнеса",
+      heroLead: "Делаю сайты, настраиваю Linux-серверы и VPN, объединяю офисы в одну защищённую сеть. Веду проект от постановки задачи до стабильной работы.",
       tgBtn: "Написать в Telegram",
       servicesBtn: "Посмотреть услуги",
+      mapOffice: "Офис",
+      mapBranch: "Филиал",
+      mapGateway: "VPN-шлюз",
+      mapServer: "Сервер",
+      mapSite: "Сайт",
+      mapLegendTunnel: "зашифрованный туннель",
+      mapCaption: "Типичная задача: офисы, сервер и сайт работают в одной защищённой сети.",
+      tgLabel: "Telegram",
       phoneLabel: "Телефон",
-      emailLabel: "Электронная почта",
-      locLabel: "Местоположение",
-      locValue: "Худжанд · работаю удалённо",
-      feat1Eyebrow: "Направление 01",
-      feat1Title: "Системное администрирование",
-      feat1Desc: "Linux — моя основная рабочая среда. Настраиваю серверы с нуля: базовая защита, веб-серверы, корпоративная почта, медиасистемы. Повторяющиеся операции автоматизирую, чтобы система работала предсказуемо и не требовала ручного вмешательства.",
-      feat2Eyebrow: "Направление 02",
-      feat2Title: "Сетевая инфраструктура и VPN",
-      feat2Desc: "Проектирую и настраиваю защищённые сети: шифрованные туннели, объединение нескольких филиалов в единую сеть, раздельная маршрутизация трафика (split tunneling) на базе WireGuard и AmneziaWG. Развёртываю локальные DNS-серверы (Pi-hole) для фильтрации рекламы и вредоносных доменов.",
-      aboutEyebrow: "Обо мне",
-      aboutTitle: "Коротко о себе",
-      aboutText: "Студент 4 курса по специальности «Инженер-программист», совмещаю учёбу с практической работой. Занимаюсь веб-разработкой, сетями и администрированием серверов: автоматизирую рабочие процессы, разворачиваю инфраструктуру как на собственном оборудовании, так и на облачных VPS. Каждый проект довожу от планирования до стабильного релиза.",
-      servicesEyebrow: "Услуги",
+      emailLabel: "Почта",
+      locLabel: "Где я",
+      locValue: "Худжанд, работаю удалённо",
       servicesTitle: "Чем могу помочь",
+      servicesIntro: "Три направления — можно заказать что-то одно или всё вместе, под ключ.",
       srvWebTitle: "Разработка сайтов",
-      srvWebDesc: "Сайты-визитки, лендинги и веб-интерфейсы с адаптивной вёрсткой. Быстрая загрузка, аккуратный код, помощь с размещением на хостинге.",
+      srvWebDesc: "Сайты-визитки, лендинги и веб-интерфейсы. Сайт одинаково удобно открывается с телефона и компьютера, быстро загружается и написан аккуратным кодом, который легко развивать.",
+      srvWeb1: "Сайт-визитка или лендинг",
+      srvWeb2: "Адаптивная вёрстка под телефоны",
+      srvWeb3: "Быстрая загрузка",
+      srvWeb4: "Помощь с размещением на хостинге",
       srvLinuxTitle: "Администрирование Linux-серверов",
-      srvLinuxDesc: "Настройка VPS/VDS, развёртывание веб-серверов (Nginx, Apache), защита сервера, резервное копирование и мониторинг.",
+      feat1Desc: "Настраиваю серверы с нуля: базовая защита, веб-серверы, корпоративная почта, медиасистемы. Повторяющиеся операции автоматизирую, чтобы система работала предсказуемо и не требовала ручного вмешательства.",
+      srvLinux1: "Настройка VPS/VDS",
+      srvLinux2: "Nginx, Apache, Docker",
+      srvLinux3: "Защита сервера и корпоративная почта",
+      srvLinux4: "Резервное копирование и мониторинг",
       srvVpnTitle: "Защищённые сети и VPN",
-      srvVpnDesc: "Настройка VPN под ключ (WireGuard, AmneziaWG, OpenVPN): безопасный удалённый доступ, шифрование трафика, объединение офисов в единую сеть.",
-      skillsEyebrow: "Навыки",
+      feat2Desc: "Проектирую и настраиваю защищённые сети: шифрованные туннели, объединение нескольких филиалов в единую сеть, раздельная маршрутизация трафика (split tunneling) на базе WireGuard и AmneziaWG. Развёртываю локальные DNS-серверы (Pi-hole) для фильтрации рекламы и вредоносных доменов.",
+      srvVpn1: "VPN под ключ: WireGuard, AmneziaWG, OpenVPN",
+      srvVpn2: "Безопасный удалённый доступ для сотрудников",
+      srvVpn3: "Объединение офисов в единую сеть",
+      srvVpn4: "DNS-фильтрация рекламы и вредоносных сайтов",
+      discussBtn: "Обсудить задачу в Telegram",
+      processTitle: "Как проходит работа",
+      processIntro: "Сроки и стоимость вы узнаёте до начала работы — без сюрпризов в конце.",
+      step1Title: "Вы описываете задачу",
+      step1Text: "В Telegram или по почте. Если пока непонятно, что именно нужно, — разберёмся вместе.",
+      step2Title: "Я предлагаю решение",
+      step2Text: "Объясняю, что и как будет сделано, называю сроки и стоимость.",
+      step3Title: "Делаю и показываю результат",
+      step3Text: "Держу вас в курсе и показываю работу до сдачи, а не только в конце.",
+      step4Title: "Запуск и сопровождение",
+      step4Text: "Довожу до стабильной работы. При необходимости беру сайт или сервер на сопровождение.",
+      aboutTitle: "Обо мне",
+      aboutText: "Студент 4 курса по специальности «Инженер-программист», совмещаю учёбу с практической работой. Занимаюсь веб-разработкой, сетями и администрированием серверов: автоматизирую рабочие процессы, разворачиваю инфраструктуру как на собственном оборудовании, так и на облачных VPS. Каждый проект довожу от планирования до стабильного релиза.",
       skillsTitle: "Технологии и инструменты",
-      skillGoTitle: "Go (Golang)",
+      skillGoTitle: "Go",
       skillGoDesc: "Серверные приложения, REST API, консольные утилиты, конкурентная обработка данных.",
-      skillLinuxTitle: "Linux и администрирование",
+      skillLinuxTitle: "Linux",
       skillLinuxDesc: "Ubuntu Server, SSH, systemd, cron, Nginx, Docker, диагностика из командной строки.",
-      skillVpnTitle: "VPN и сетевая безопасность",
-      skillVpnDesc: "WireGuard, AmneziaWG, OpenVPN, Pi-hole (DNS-фильтрация), маршрутизация, межсетевые экраны.",
-      skillJsTitle: "JavaScript и веб",
-      skillJsDesc: "Адаптивная вёрстка (HTML5, CSS3), клиентская логика, интеграция с API.",
-      skillBashTitle: "Bash и автоматизация",
+      skillVpnTitle: "Сети и VPN",
+      skillVpnDesc: "WireGuard, AmneziaWG, OpenVPN, Pi-hole, маршрутизация, межсетевые экраны.",
+      skillJsTitle: "Веб",
+      skillJsDesc: "HTML5, CSS3, JavaScript: адаптивная вёрстка, клиентская логика, интеграция с API.",
+      skillBashTitle: "Bash",
       skillBashDesc: "Скрипты для резервного копирования, обслуживания серверов и рутинных задач.",
       skillCppTitle: "C++",
       skillCppDesc: "Алгоритмы и структуры данных, учебные проекты.",
-      workEyebrow: "Опыт",
-      workTitle: "Опыт работы и проекты",
-      job2Title: "Facility / IT Specialist · «Arkon»",
-      job2Period: "Осень 2025 — настоящее время",
+      workTitle: "Опыт работы",
+      job2Title: "Facility / IT Specialist, «Arkon»",
+      job2Period: "Осень 2025 — сейчас",
       job2Desc: "Поддержка IT-инфраструктуры компании, автоматизация рутинных задач, разработка серверной части внутренних веб-сервисов для отчётности и сбора данных.",
-      job2Tag: "IT-инфраструктура",
-      pet2Title: "Частные заказы и собственные проекты",
+      pet2Title: "Частные заказы и свои проекты",
       pet2Period: "Параллельно с основной работой",
-      pet2Desc: "Разработка сайтов под ключ, сопровождение Linux-серверов, развёртывание сетевых хранилищ (NAS), медиасерверов (Jellyfin), DNS-фильтрации (Pi-hole) и VPN-шлюзов.",
-      pet2Tag: "Фриланс",
-      job1Title: "Специалист приёмной комиссии · АФЭК",
-      job1Period: "Весна 2024 — осень 2024",
+      pet2Desc: "Сайты под ключ, сопровождение Linux-серверов, сетевые хранилища (NAS), медиасерверы (Jellyfin), DNS-фильтрация (Pi-hole) и VPN-шлюзы.",
+      job1Title: "Специалист приёмной комиссии, АФЭК",
+      job1Period: "Весна — осень 2024",
       job1Desc: "Ведение документации, консультирование абитуриентов, техническая поддержка рабочих мест.",
-      job1Tag: "Документооборот",
       contactTitle: "Обсудим ваш проект",
-      contactText: "Опишите задачу в Telegram или по почте — предложу решение, сроки и стоимость.",
+      contactText: "Опишите задачу в Telegram или по почте — предложу решение, сроки и стоимость. Обычно отвечаю в течение дня.",
       footerName: "Комронбек Аюбов",
-      footerRights: "Все права защищены."
+      footerTop: "Наверх"
     },
     en: {
-      pageTitle: "Komronbek Ayubov — Software Engineer",
+      pageTitle: "Komronbek Ayubov — websites, servers & secure networks",
+      skipLink: "Skip to content",
       nameTitle: "Komronbek Ayubov",
-      role: "Software Engineer · Go · Linux · Web",
-      navAbout: "About",
+      role: "Software engineer",
       navServices: "Services",
-      navSkills: "Skills",
-      navWork: "Experience",
+      navProcess: "How I work",
+      navAbout: "About",
       navContact: "Contact",
       themeLabel: "Toggle theme",
+      headerCta: "Message me",
       statusText: "Available for new projects",
-      heroTitle: 'Building <span class="grad">services</span>, websites &amp; <span class="grad">Linux</span> infrastructure',
-      heroLead: "I build Go backends, administer Linux servers, set up secure networks and develop websites — taking each project from requirements to stable operation.",
+      heroTitle: "Websites, servers and secure networks for&nbsp;your business",
+      heroLead: "I build websites, set up Linux servers and VPNs, and connect offices into one secure network — taking each project from requirements to stable operation.",
       tgBtn: "Message on Telegram",
       servicesBtn: "View services",
+      mapOffice: "Office",
+      mapBranch: "Branch",
+      mapGateway: "VPN gateway",
+      mapServer: "Server",
+      mapSite: "Website",
+      mapLegendTunnel: "encrypted tunnel",
+      mapCaption: "A typical job: offices, server and website working in one secure network.",
+      tgLabel: "Telegram",
       phoneLabel: "Phone",
       emailLabel: "Email",
-      locLabel: "Location",
-      locValue: "Khujand · working remotely",
-      feat1Eyebrow: "Focus 01",
-      feat1Title: "System administration",
-      feat1Desc: "Linux is my primary working environment. I set up servers from scratch: baseline hardening, web servers, corporate mail and media systems. I automate repetitive operations so systems behave predictably and don't need manual intervention.",
-      feat2Eyebrow: "Focus 02",
-      feat2Title: "Network infrastructure & VPN",
-      feat2Desc: "I design and configure secure networks: encrypted tunnels, multi-branch site-to-site connectivity and split tunneling built on WireGuard and AmneziaWG. I also deploy local DNS servers (Pi-hole) to filter ads and malicious domains.",
-      aboutEyebrow: "About",
-      aboutTitle: "In short",
-      aboutText: "Fourth-year Software Engineering student combining studies with hands-on work. I focus on web development, networking and server administration: automating workflows and deploying infrastructure both on my own hardware and on cloud VPS. I take every project from planning to a stable release.",
-      servicesEyebrow: "Services",
+      locLabel: "Based in",
+      locValue: "Khujand, working remotely",
       servicesTitle: "How I can help",
+      servicesIntro: "Three areas — order one of them or everything together, turnkey.",
       srvWebTitle: "Web development",
-      srvWebDesc: "Business card sites, landing pages and web interfaces with responsive layouts. Fast loading, clean code and help with hosting.",
+      srvWebDesc: "Business card sites, landing pages and web interfaces. Your site works equally well on phones and desktops, loads fast and is built with clean code that is easy to extend.",
+      srvWeb1: "Business card site or landing page",
+      srvWeb2: "Responsive layout for phones",
+      srvWeb3: "Fast loading",
+      srvWeb4: "Help with hosting",
       srvLinuxTitle: "Linux server administration",
-      srvLinuxDesc: "VPS/VDS setup, web server deployment (Nginx, Apache), server hardening, backups and monitoring.",
+      feat1Desc: "I set up servers from scratch: baseline hardening, web servers, corporate mail and media systems. I automate repetitive operations so systems behave predictably and don't need manual intervention.",
+      srvLinux1: "VPS/VDS setup",
+      srvLinux2: "Nginx, Apache, Docker",
+      srvLinux3: "Server hardening and corporate mail",
+      srvLinux4: "Backups and monitoring",
       srvVpnTitle: "Secure networks & VPN",
-      srvVpnDesc: "Turnkey VPN setup (WireGuard, AmneziaWG, OpenVPN): secure remote access, traffic encryption and connecting offices into one network.",
-      skillsEyebrow: "Skills",
+      feat2Desc: "I design and configure secure networks: encrypted tunnels, multi-branch site-to-site connectivity and split tunneling built on WireGuard and AmneziaWG. I also deploy local DNS servers (Pi-hole) to filter ads and malicious domains.",
+      srvVpn1: "Turnkey VPN: WireGuard, AmneziaWG, OpenVPN",
+      srvVpn2: "Secure remote access for your team",
+      srvVpn3: "Connecting offices into one network",
+      srvVpn4: "DNS filtering of ads and malicious sites",
+      discussBtn: "Discuss your task on Telegram",
+      processTitle: "How we'll work",
+      processIntro: "You know the timeline and cost before work starts — no surprises at the end.",
+      step1Title: "You describe the task",
+      step1Text: "On Telegram or by email. If you're not sure yet what exactly you need, we'll figure it out together.",
+      step2Title: "I propose a solution",
+      step2Text: "I explain what will be done and how, and give you a timeline and cost.",
+      step3Title: "I build and show progress",
+      step3Text: "I keep you posted and show the work before handover, not only at the end.",
+      step4Title: "Launch and support",
+      step4Text: "I make sure everything runs reliably, and can take your site or server on ongoing support.",
+      aboutTitle: "About me",
+      aboutText: "Fourth-year Software Engineering student combining studies with hands-on work. I focus on web development, networking and server administration: automating workflows and deploying infrastructure both on my own hardware and on cloud VPS. I take every project from planning to a stable release.",
       skillsTitle: "Technologies & tools",
-      skillGoTitle: "Go (Golang)",
+      skillGoTitle: "Go",
       skillGoDesc: "Backend services, REST APIs, CLI tools and concurrent data processing.",
-      skillLinuxTitle: "Linux & system administration",
+      skillLinuxTitle: "Linux",
       skillLinuxDesc: "Ubuntu Server, SSH, systemd, cron, Nginx, Docker, command-line troubleshooting.",
-      skillVpnTitle: "VPN & network security",
-      skillVpnDesc: "WireGuard, AmneziaWG, OpenVPN, Pi-hole (DNS filtering), routing and firewalls.",
-      skillJsTitle: "JavaScript & web",
-      skillJsDesc: "Responsive layouts (HTML5, CSS3), client-side logic, API integrations.",
-      skillBashTitle: "Bash & automation",
+      skillVpnTitle: "Networks & VPN",
+      skillVpnDesc: "WireGuard, AmneziaWG, OpenVPN, Pi-hole, routing and firewalls.",
+      skillJsTitle: "Web",
+      skillJsDesc: "HTML5, CSS3, JavaScript: responsive layouts, client-side logic, API integrations.",
+      skillBashTitle: "Bash",
       skillBashDesc: "Scripts for backups, server maintenance and routine tasks.",
       skillCppTitle: "C++",
       skillCppDesc: "Algorithms and data structures, academic projects.",
-      workEyebrow: "Experience",
-      workTitle: "Experience & projects",
-      job2Title: "Facility / IT Specialist · Arkon",
+      workTitle: "Experience",
+      job2Title: "Facility / IT Specialist, Arkon",
       job2Period: "Fall 2025 — present",
       job2Desc: "Supporting the company's IT infrastructure, automating routine tasks, building the backend of internal web services for reporting and data collection.",
-      job2Tag: "IT infrastructure",
       pet2Title: "Freelance & own projects",
-      pet2Period: "Alongside main job",
-      pet2Desc: "Turnkey websites, Linux server maintenance, deploying network storage (NAS), media servers (Jellyfin), DNS filtering (Pi-hole) and VPN gateways.",
-      pet2Tag: "Freelance",
-      job1Title: "Admissions Office Specialist · AFEK",
-      job1Period: "Spring 2024 — Fall 2024",
+      pet2Period: "Alongside my main job",
+      pet2Desc: "Turnkey websites, Linux server maintenance, network storage (NAS), media servers (Jellyfin), DNS filtering (Pi-hole) and VPN gateways.",
+      job1Title: "Admissions Office Specialist, AFEK",
+      job1Period: "Spring — Fall 2024",
       job1Desc: "Document management, applicant consultations, workstation technical support.",
-      job1Tag: "Documentation",
       contactTitle: "Let's discuss your project",
-      contactText: "Describe your task on Telegram or by email — I'll propose a solution, timeline and cost.",
+      contactText: "Describe your task on Telegram or by email — I'll propose a solution, timeline and cost. I usually reply within a day.",
       footerName: "Komronbek Ayubov",
-      footerRights: "All rights reserved."
+      footerTop: "Back to top"
     }
   };
-
-  // Сетка навыков
-  const skillsData = [
-    { titleKey: 'skillGoTitle', descKey: 'skillGoDesc' },
-    { titleKey: 'skillLinuxTitle', descKey: 'skillLinuxDesc' },
-    { titleKey: 'skillVpnTitle', descKey: 'skillVpnDesc' },
-    { titleKey: 'skillJsTitle', descKey: 'skillJsDesc' },
-    { titleKey: 'skillBashTitle', descKey: 'skillBashDesc' },
-    { titleKey: 'skillCppTitle', descKey: 'skillCppDesc' }
-  ];
-
-  function renderSkills() {
-    const html = skillsData.map(s => `
-      <div class="item">
-        <div class="item-header"><h3 data-i18n="${s.titleKey}"></h3></div>
-        <p data-i18n="${s.descKey}"></p>
-      </div>
-    `).join('');
-
-    document.querySelectorAll('.skills-container').forEach(c => c.innerHTML = html);
-  }
 
   function storageGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function storageSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
   // Локализация
-  function setLanguage(lang) {
+  function setLanguage(lang, animate) {
     if (!i18n[lang]) return;
-
     const elements = document.querySelectorAll('[data-i18n]');
-    elements.forEach(el => el.classList.add('i18n-animating'));
-
-    setTimeout(() => {
+    const apply = () => {
       document.documentElement.lang = lang;
       storageSet('lang', lang);
-
-      if (i18n[lang].pageTitle) document.title = i18n[lang].pageTitle;
-
+      document.title = i18n[lang].pageTitle;
       elements.forEach(el => {
         const val = i18n[lang][el.dataset.i18n];
         if (val) {
-          if (val.includes('<') || val.includes('&')) el.innerHTML = val;
+          if (/[<&]/.test(val)) el.innerHTML = val;
           else el.textContent = val;
         }
         el.classList.remove('i18n-animating');
       });
-
       document.querySelectorAll('.lang-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.lang === lang);
+        const on = btn.dataset.lang === lang;
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-pressed', on);
       });
-    }, 150);
+    };
+    if (!animate) return apply();
+    elements.forEach(el => el.classList.add('i18n-animating'));
+    setTimeout(apply, 150);
   }
 
   function initLanguage() {
     document.querySelectorAll('.lang-btn').forEach(btn => {
-      btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+      btn.addEventListener('click', () => setLanguage(btn.dataset.lang, true));
     });
-
-    const savedLang = storageGet('lang');
-    if (savedLang && i18n[savedLang]) {
-      setLanguage(savedLang);
-      return;
-    }
-
-    const sysLang = (navigator.language || '').toLowerCase();
-    setLanguage(sysLang.startsWith('ru') ? 'ru' : 'en');
+    const saved = storageGet('lang');
+    if (saved && i18n[saved]) return setLanguage(saved);
+    const sys = (navigator.language || '').toLowerCase();
+    setLanguage(sys.startsWith('ru') || sys.startsWith('tg') ? 'ru' : 'en');
   }
 
   // Мобильное меню
   function initMobileMenu() {
-    const hamburger = document.getElementById('hamburger');
-    const navMenu = document.getElementById('navMenu');
-    if (!hamburger || !navMenu) return;
-
-    const toggleMenu = (state) => {
-      const isActive = state !== undefined ? state : !navMenu.classList.contains('active');
-      hamburger.classList.toggle('active', isActive);
-      navMenu.classList.toggle('active', isActive);
+    const burger = document.getElementById('hamburger');
+    const nav = document.getElementById('navMenu');
+    if (!burger || !nav) return;
+    const toggle = (state) => {
+      const on = state !== undefined ? state : !nav.classList.contains('active');
+      burger.classList.toggle('active', on);
+      nav.classList.toggle('active', on);
+      burger.setAttribute('aria-expanded', on);
     };
-
-    hamburger.addEventListener('click', (e) => {
-      e.stopPropagation();
-      toggleMenu();
-    });
-
-    document.querySelectorAll('.nav a').forEach(link => {
-      link.addEventListener('click', () => toggleMenu(false));
-    });
-
+    burger.addEventListener('click', (e) => { e.stopPropagation(); toggle(); });
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggle(false)));
     document.addEventListener('click', (e) => {
-      if (navMenu.classList.contains('active') && !navMenu.contains(e.target) && !hamburger.contains(e.target)) {
-        toggleMenu(false);
-      }
+      if (nav.classList.contains('active') && !nav.contains(e.target) && !burger.contains(e.target)) toggle(false);
     });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggle(false); });
   }
 
-  // Анимация ноутбука при прокрутке
-  function initDeviceAnimation() {
-    const lid = document.getElementById('laptopLid');
-    const laptopWrap = document.getElementById('laptopWrap');
-    const phoneWrap = document.getElementById('phoneWrap');
-    const scene = document.getElementById('skills');
-
-    const checkDeviceMode = () => {
-      const isMobile = window.innerWidth <= 768;
-      if (laptopWrap) laptopWrap.style.display = isMobile ? 'none' : 'block';
-      if (phoneWrap) phoneWrap.style.display = isMobile ? 'block' : 'none';
-    };
-
-    const updateDeviceAnimation = () => {
-      if (!scene || window.innerWidth <= 768 || !lid) return;
-      const rect = scene.getBoundingClientRect();
-      const progress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / (window.innerHeight * 0.9)));
-      lid.style.transform = `rotateX(${-95 + progress * 95}deg)`;
-    };
-
-    window.addEventListener('resize', () => { checkDeviceMode(); updateDeviceAnimation(); });
-    window.addEventListener('scroll', () => requestAnimationFrame(updateDeviceAnimation), { passive: true });
-
-    checkDeviceMode();
-    updateDeviceAnimation();
-  }
-
-  // Тема оформления
+  // Тема
   function initTheme() {
-    const themeBtn = document.getElementById('theme-toggle');
-    const savedTheme = storageGet('theme');
-
-    if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
-
-    themeBtn?.addEventListener('click', () => {
-      const currentTheme = document.documentElement.getAttribute('data-theme');
-      const isLight = currentTheme === 'light' || (!currentTheme && window.matchMedia('(prefers-color-scheme: light)').matches);
-      const newTheme = isLight ? 'dark' : 'light';
-
-      document.documentElement.setAttribute('data-theme', newTheme);
-      storageSet('theme', newTheme);
+    const btn = document.getElementById('theme-toggle');
+    btn?.addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme')
+        || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      const next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      storageSet('theme', next);
     });
+  }
+
+  // Тень у шапки после прокрутки
+  function initHeader() {
+    const bar = document.querySelector('.topbar');
+    const onScroll = () => bar.classList.toggle('scrolled', window.scrollY > 8);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+
+  // ==================================================================
+  // Живые терминалы
+  // ==================================================================
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const rint = (a, b) => Math.floor(rnd(a, b + 1));
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  const pad = (v, n) => String(v).padEnd(n, ' ');
+  const clock = () => new Date().toTimeString().slice(0, 8);
+
+  class Terminal {
+    constructor(win, maxLines) {
+      this.win = win;
+      this.body = win.querySelector('.term-body');
+      this.title = win.querySelector('.term-title');
+      this.max = maxLines;
+      this.lines = [];
+      this.user = 'd3sktop';
+      this.host = 'localhost';
+      this.visible = false;
+      this.cursor = document.createElement('span');
+      this.cursor.className = 'cursor';
+      this.body.innerHTML = '';
+      this.body.style.setProperty('--lines', maxLines);
+      new IntersectionObserver(([e]) => { this.visible = e.isIntersecting; }, { threshold: 0.1 }).observe(win);
+    }
+    // Пауза, которая «замирает», пока окно не видно
+    async wait(ms) {
+      let left = ms;
+      while (left > 0) {
+        if (!this.visible || document.hidden) { await sleep(250); continue; }
+        const step = Math.min(left, 80);
+        await sleep(step); left -= step;
+      }
+    }
+    line(html = '') {
+      const d = document.createElement('div');
+      d.className = 'tl';
+      d.innerHTML = html || ' ';
+      this.body.appendChild(d);
+      this.lines.push(d);
+      while (this.lines.length > this.max) this.lines.shift().remove();
+      return d;
+    }
+    setHost(h) { this.host = h; if (this.title) this.title.textContent = `${this.user}@${h}`; }
+    promptHtml() { return `<span class="c-green">${this.user}@${this.host}</span>:<span class="c-blue">~</span>$ `; }
+    async type(cmd, pause = 600) {
+      const d = this.line(this.promptHtml());
+      d.appendChild(this.cursor);
+      await this.wait(pause);
+      for (const ch of cmd) {
+        this.cursor.before(ch);
+        await this.wait(ch === ' ' ? rnd(60, 140) : rnd(30, 95));
+      }
+      await this.wait(280);
+      this.cursor.remove();
+    }
+    async print(list, delay = 45) {
+      for (const l of list) { this.line(l); await this.wait(delay); }
+    }
+    idle() { const d = this.line(this.promptHtml()); d.appendChild(this.cursor); return d; }
+  }
+
+  const bar = (p, w = 14) => {
+    const n = Math.round(p / 100 * w);
+    const cls = p < 60 ? 'c-green' : p < 85 ? 'c-yellow' : 'c-red';
+    return `[<span class="${cls}">${'█'.repeat(n)}</span><span class="c-dim">${'░'.repeat(w - n)}</span>]`;
+  };
+
+  // --- Сервер: мониторинг, статус nginx, лог запросов ---
+  async function runServer(t) {
+    t.setHost('workstation');
+    await t.type('fastfetch', 900);
+    await t.print([
+      '<span class="c-blue">OS</span>         Ubuntu 24.04 LTS x86_64',
+      '<span class="c-blue">Role</span>       Software &amp; Network Engineer',
+      '<span class="c-blue">Languages</span>  Go, JavaScript, Bash, C++',
+      '<span class="c-blue">Network</span>    WireGuard, AmneziaWG, OpenVPN',
+      '<span class="c-blue">Services</span>   Nginx, Apache, Dovecot, Docker, systemd'
+    ], 70);
+    await t.wait(1200);
+    await t.type('ssh admin@web-01');
+    await t.wait(700);
+    await t.print([
+      'Welcome to Ubuntu 24.04 LTS (GNU/Linux 6.8.0 x86_64)',
+      `<span class="c-grey">Last login: ${new Date().toDateString()} from 10.8.0.2</span>`
+    ], 120);
+    t.user = 'admin';
+    t.setHost('web-01');
+
+    let cpu = 22, ram = 38, rps = 30;
+    while (true) {
+      // Статус службы
+      await t.type('systemctl status nginx --no-pager');
+      await t.print([
+        '<span class="c-green">●</span> nginx.service - A high performance web server',
+        '     Loaded: loaded (/lib/systemd/system/nginx.service; <span class="c-green">enabled</span>)',
+        '     Active: <span class="c-green">active (running)</span> since Mon; 41 days ago',
+        `   Main PID: ${rint(800, 990)} (nginx)   Memory: ${rnd(16, 24).toFixed(1)}M`
+      ], 60);
+      await t.wait(1400);
+
+      // Живой мониторинг ресурсов
+      await t.type('./monitor.sh');
+      const head = t.line('');
+      const lCpu = t.line(''), lRam = t.line(''), lNet = t.line(''), lReq = t.line('');
+      for (let i = 0; i < 14; i++) {
+        cpu = Math.max(4, Math.min(96, cpu + rnd(-12, 14)));
+        ram = Math.max(25, Math.min(80, ram + rnd(-3, 3.5)));
+        rps = Math.max(8, Math.min(140, rps + rnd(-14, 16)));
+        head.innerHTML = `<span class="c-grey">web-01  ${clock()}  load ${(cpu / 100 * 1.6).toFixed(2)}</span>`;
+        lCpu.innerHTML = `CPU  ${bar(cpu)} ${String(Math.round(cpu)).padStart(3)}%`;
+        lRam.innerHTML = `RAM  ${bar(ram)} ${(ram / 100 * 4).toFixed(1)}G/4G`;
+        lNet.innerHTML = `NET  <span class="c-green">↓ ${rnd(0.4, 6).toFixed(1)} MB/s</span>  <span class="c-blue">↑ ${rnd(0.2, 2.5).toFixed(1)} MB/s</span>`;
+        lReq.innerHTML = `REQ  ${String(Math.round(rps)).padStart(3)} req/s   p95 ${rint(18, 64)}ms`;
+        await t.wait(650);
+      }
+      t.line('<span class="c-grey">^C</span>');
+
+      // Поток запросов
+      await t.type('tail -f /var/log/nginx/access.log');
+      const reqs = [
+        ['GET', '/', 200], ['GET', '/', 200], ['GET', '/catalog', 200], ['GET', '/assets/app.css', 304],
+        ['GET', '/assets/app.js', 304], ['GET', '/img/hero.webp', 200], ['GET', '/api/v1/products', 200],
+        ['POST', '/api/v1/orders', 201], ['POST', '/api/v1/contact', 200], ['POST', '/api/v1/login', 200],
+        ['PUT', '/api/v1/cart', 200], ['GET', '/favicon.ico', 200], ['GET', '/robots.txt', 200],
+        ['GET', '/wp-login.php', 404], ['GET', '/.env', 403]
+      ];
+      const mCls = { GET: 'c-blue', POST: 'c-pink', PUT: 'c-yellow' };
+      const n = rint(14, 18);
+      for (let i = 0; i < n; i++) {
+        const [m, p, st] = pick(reqs);
+        const sc = st < 300 ? 'c-green' : st < 400 ? 'c-grey' : 'c-red';
+        const ms = st === 304 ? rint(1, 4) : m === 'GET' ? rint(4, 40) : rint(20, 120);
+        t.line(`<span class="c-grey">${clock()}</span> <span class="${mCls[m]}">${pad(m, 4)}</span> ${pad(p, 18)} <span class="${sc}">${st}</span> ${String(ms).padStart(3)}ms`);
+        if (st === 403) {
+          await t.wait(300);
+          t.line(`<span class="c-yellow">fail2ban</span>  Ban 198.51.100.${rint(2, 250)}`);
+        }
+        await t.wait(rnd(180, 750));
+      }
+      t.line('<span class="c-grey">^C</span>');
+      await t.wait(900);
+    }
+  }
+
+  // --- Шлюз: WireGuard, ping между офисами, DNS-фильтр ---
+  async function runVpn(t) {
+    t.setHost('gateway');
+    let rx = 1.42, tx = 3.81, hs = 12;
+    while (true) {
+      await t.type('sudo wg show', 900);
+      await t.print([
+        '<span class="c-yellow">interface</span>: wg0',
+        '  <span class="c-grey">public key</span>: v4kH...9A0=',
+        '  <span class="c-grey">listening port</span>: 51820',
+        '',
+        '<span class="c-yellow">peer</span>: l8zP...K2Q=  <span class="c-grey">(office)</span>',
+        '  <span class="c-grey">endpoint</span>: 198.51.100.42:43212',
+        '  <span class="c-grey">allowed ips</span>: 10.8.0.2/32'
+      ], 55);
+      const lHs = t.line(''), lTr = t.line('');
+      for (let i = 0; i < 10; i++) {
+        hs = hs > 110 ? 1 : hs + 1;
+        rx += rnd(0.001, 0.012); tx += rnd(0.002, 0.02);
+        lHs.innerHTML = `  <span class="c-grey">latest handshake</span>: ${hs < 60 ? hs + ' seconds' : '1 minute, ' + (hs - 60) + ' seconds'} ago`;
+        lTr.innerHTML = `  <span class="c-grey">transfer</span>: ${rx.toFixed(2)} GiB received, ${tx.toFixed(2)} GiB sent`;
+        await t.wait(800);
+      }
+      await t.wait(600);
+
+      // Связь между офисами
+      await t.type('ping -c 4 10.8.0.3');
+      t.line('PING 10.8.0.3 56(84) bytes of data.');
+      const times = [];
+      for (let i = 1; i <= 4; i++) {
+        await t.wait(950);
+        const ms = rnd(14, 26); times.push(ms);
+        t.line(`64 bytes from 10.8.0.3: icmp_seq=${i} ttl=64 time=<span class="c-green">${ms.toFixed(1)} ms</span>`);
+      }
+      await t.wait(300);
+      await t.print([
+        '<span class="c-grey">--- 10.8.0.3 ping statistics ---</span>',
+        `4 packets transmitted, 4 received, <span class="c-green">0% packet loss</span>`
+      ], 80);
+      await t.wait(1200);
+
+      // Фильтрация DNS в реальном времени
+      await t.type('pihole -t');
+      const domains = [
+        ['api.telegram.org', 0], ['mail.google.com', 0], ['github.com', 0], ['cdn.jsdelivr.net', 0],
+        ['update.microsoft.com', 0], ['web.whatsapp.com', 0], ['yandex.ru', 0], ['ads.doubleclick.net', 1],
+        ['googletagmanager.com', 1], ['app-measurement.com', 1], ['tracker.adnxs.com', 1], ['malware-cdn.top', 1]
+      ];
+      const n = rint(14, 18);
+      for (let i = 0; i < n; i++) {
+        const [d, bad] = pick(domains);
+        const res = bad ? '<span class="c-red">blocked</span>' : '<span class="c-green">OK</span>';
+        t.line(`<span class="c-grey">${clock()}</span> 10.8.0.${rint(2, 9)}  ${pad(d, 21)} ${res}`);
+        await t.wait(rnd(200, 800));
+      }
+      t.line('<span class="c-grey">^C</span>');
+      await t.type('systemctl is-active wg-quick@wg0 pihole-FTL');
+      await t.print(['<span class="c-green">active</span>', '<span class="c-green">active</span>'], 120);
+      await t.wait(1600);
+    }
+  }
+
+  function initTerminals() {
+    if (!document.documentElement.classList.contains('anim')) return;
+    const s = document.querySelector('[data-term="server"]');
+    const v = document.querySelector('[data-term="vpn"]');
+    if (s) runServer(new Terminal(s, 15));
+    if (v) runVpn(new Terminal(v, 15));
+  }
+
+  // --- Браузер: сайт «собирается» на глазах ---
+  function initBrowser() {
+    const el = document.querySelector('[data-browser]');
+    if (!el || !document.documentElement.classList.contains('anim')) { el?.classList.add('built'); return; }
+    let visible = false;
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.2 }).observe(el);
+    (async function loop() {
+      while (true) {
+        while (!visible || document.hidden) await sleep(300);
+        el.classList.remove('built');
+        el.classList.add('loading');
+        await sleep(1300);
+        el.classList.remove('loading');
+        el.classList.add('built');
+        await sleep(6500);
+      }
+    })();
+  }
+
+  // --- Окна разворачиваются к посетителю и следят за курсором ---
+  function initTilt() {
+    if (!document.documentElement.classList.contains('anim')) return;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    document.querySelectorAll('.tilt').forEach(win => {
+      win.addEventListener('pointermove', (e) => {
+        const r = win.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        win.style.setProperty('--hx', `${((x - 0.5) * 7).toFixed(2)}deg`);
+        win.style.setProperty('--hy', `${((0.5 - y) * 5).toFixed(2)}deg`);
+        win.style.setProperty('--gx', `${(x * 100).toFixed(1)}%`);
+        win.style.setProperty('--gy', `${(y * 100).toFixed(1)}%`);
+      });
+      win.addEventListener('pointerleave', () => {
+        win.style.removeProperty('--hx'); win.style.removeProperty('--hy');
+      });
+    });
+  }
+
+  // --- Появление блоков при прокрутке ---
+  function initReveal() {
+    const els = document.querySelectorAll('[data-reveal]');
+    if (!document.documentElement.classList.contains('anim') || !('IntersectionObserver' in window)) {
+      els.forEach(el => el.classList.add('in')); return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.18, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(el => io.observe(el));
   }
 
   document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('y').textContent = new Date().getFullYear();
-    renderSkills();
     initLanguage();
     initMobileMenu();
-    initDeviceAnimation();
     initTheme();
+    initHeader();
+    initReveal();
+    initTilt();
+    initBrowser();
+    initTerminals();
   });
 </script>
 </body>
